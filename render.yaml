@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: quotely
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: quotely-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: MCP_KEY
+        generateValue: true
+      - key: APP_USER
+        value: demo
+      - key: APP_PASSWORD
+        value: demo1234
+
+databases:
+  - name: quotely-db
+    plan: free
