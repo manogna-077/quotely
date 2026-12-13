@@ -13,7 +13,7 @@ function layout(title, body, { app = false } = {}) {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css"></head><body>
 ${app ? `<header class="top"><a href="/app" class="logo">Quotely</a><nav><a href="/app">Quotes</a><a href="/app/connect">Connect Claude</a><form method="post" action="/logout"><button class="link">Log out</button></form></nav></header>` : ""}
-${body}</body></html>`;
+${body}<script src="/fx.js" defer></script></body></html>`;
 }
 
 const pill = (s) => `<span class="pill ${s}">${esc(s)}</span>`;
@@ -21,40 +21,64 @@ const pill = (s) => `<span class="pill ${s}">${esc(s)}</span>`;
 export function landing() {
   return layout("Quotes your clients can accept", `
 <div class="hero-wrap">
-  <header class="hero-nav">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <header class="hero-nav" data-reveal>
     <a href="/" class="logo big">Quotely</a>
     <nav><a href="/">Home</a><a href="#how">How it works</a><a href="/app/connect">Connect Claude</a><a href="/app">Dashboard</a></nav>
     <a class="btn small" href="/app">Open the app <span>→</span></a>
   </header>
   <section class="hero-main">
     <div>
-      <span class="eyebrow">Quotes that close</span>
-      <h1>From client call<br>to signed quote<br><em>in one chat.</em></h1>
-      <p>Tell your own Claude about the job. Quotely puts the quote online and tells you when the client opens it. The client signs with one click. Quotely has no AI inside it and no AI bill.</p>
-      <div class="row" style="gap:22px">
-        <a class="btn" href="/app">Start quoting <span>→</span></a>
-        <a class="play" href="/app/connect"><i>▶</i> Connect your Claude</a>
+      <span class="eyebrow" data-reveal>Quotes that close</span>
+      <h1><span class="w" data-reveal style="--d:120ms">From client call</span><br><span class="w" data-reveal style="--d:220ms">to signed quote</span><br><em class="w swoosh" data-reveal style="--d:320ms">in one chat.</em></h1>
+      <p data-reveal style="--d:440ms">Tell your own Claude about the job. Quotely puts the quote online and tells you when the client opens it. The client signs with one click. Quotely has no AI inside it and no AI bill.</p>
+      <div class="row" style="gap:22px;--d:540ms" data-reveal>
+        <a class="btn shine" href="/app">Start quoting <span>→</span></a>
+        <a class="play" href="#how"><i>▶</i> See how it works</a>
       </div>
     </div>
-    <div class="float" aria-hidden="true">
-      <div class="qcard back"></div>
-      <div class="qcard main">
-        <div class="row" style="justify-content:space-between"><b>Bloom Cafe</b><span class="pill accepted">Accepted</span></div>
-        <div class="muted small">Website &amp; brand refresh · Q-1001</div>
-        <div class="ln"></div><div class="ln m"></div><div class="ln s"></div><div class="ln m"></div>
-        <div class="tot"><span>Total</span><b>₹84,960</b></div>
+    <div class="story" aria-hidden="true">
+      <div class="chat">
+        <div class="chat-head"><span class="spark">✦</span> Claude <small>· your plan</small></div>
+        <div class="bubble user"><span id="typed"></span><i class="caret"></i></div>
+        <div class="bubble claude"><span class="dots"><b></b><b></b><b></b></span><span class="sent">Sent to Quotely ✓</span></div>
       </div>
-      <div class="ping">👀 Riya opened your quote <b>· 2m ago</b></div>
-      <div class="stamp">✓ Signed by Riya Sharma</div>
+      <div class="qcard main">
+        <div class="row" style="justify-content:space-between"><b>Bloom Cafe</b><span class="pill accepted st">Accepted</span><span class="pill draft st0">Draft</span></div>
+        <div class="muted small">Website &amp; brand refresh · Q-1001</div>
+        <div class="li"><span>5-page website</span><span>₹55,000</span></div>
+        <div class="li"><span>Logo refresh</span><span>₹12,000</span></div>
+        <div class="li"><span>20 menu photos</span><span>₹7,000</span></div>
+        <div class="li"><span>GST 18%</span><span>₹13,320</span></div>
+        <div class="tot"><span>Total</span><b id="qtotal">₹0</b></div>
+      </div>
+      <div class="ping" id="ping"><span class="live"></span> Riya opened your quote · <b>just now</b></div>
+      <div class="stamp" id="stamp">✓ Signed by Riya Sharma</div>
     </div>
   </section>
-  <div class="strip" id="how">
-    <div><span class="ic">✦</span>Claude writes the quote</div>
-    <div><span class="ic">◎</span>Live link for your client</div>
-    <div><span class="ic">◉</span>Know when it's opened</div>
-    <div><span class="ic">✓</span>One-click accept &amp; sign</div>
+  <div class="strip">
+    <div data-reveal><span class="ic">✦</span>Claude writes the quote</div>
+    <div data-reveal><span class="ic">◎</span>Live link for your client</div>
+    <div data-reveal><span class="ic">◉</span>Know when it's opened</div>
+    <div data-reveal><span class="ic">✓</span>One-click accept &amp; sign</div>
   </div>
-</div>`);
+</div>
+<div class="marquee" aria-hidden="true"><div>
+  ${Array(2).fill('<span>No AI bill</span><b>✦</b><span>Live client links</span><b>✦</b><span>Viewed tracking</span><b>✦</b><span>One-click e-sign</span><b>✦</b><span>GST-ready totals</span><b>✦</b><span>Works with your Claude</span><b>✦</b><span>PDF export</span><b>✦</b>').join("")}
+</div></div>
+<section class="how" id="how">
+  <span class="eyebrow light" data-reveal>How it works</span>
+  <h2 data-reveal>Claude does the thinking.<br><em>Quotely does the rest.</em></h2>
+  <div class="how-grid">
+    <div class="how-card" data-reveal><span class="num">01</span><h3>Ask your Claude</h3><p>Describe the job in plain words. Claude prices it, writes the scope and sends it to Quotely using your own plan.</p></div>
+    <div class="how-card" data-reveal><span class="num">02</span><h3>Review &amp; tweak</h3><p>Change prices, add lines and set tax or a discount. Totals update as you type, and you copy one link.</p></div>
+    <div class="how-card dark" data-reveal><span class="num">03</span><h3>Client signs, you get paid</h3><p>See the moment they open it. They sign in one click, then see your UPI or bank details.</p></div>
+  </div>
+  <div class="cta" data-reveal>
+    <h2>Your next quote is one message away.</h2>
+    <a class="btn shine" href="/app/connect">Connect your Claude <span>→</span></a>
+  </div>
+</section>`);
 }
 
 export function login(error) {
@@ -79,13 +103,13 @@ export function dashboard(rows) {
   <form method="post" action="/app/new"><button class="btn">+ New quote</button></form></div></div>
 <main class="wrap" style="padding-top:0">
   <div class="stats">
-    <div><span>Out with clients</span><b>${count(["sent", "viewed"])}</b><small>${money(val(["sent", "viewed"]))}</small></div>
-    <div><span>Opened by client</span><b>${count(["viewed"])}</b><small>waiting on decision</small></div>
-    <div class="won"><span>Won</span><b>${count(["accepted", "paid"])}</b><small>${money(val(["accepted", "paid"]))}</small></div>
-    <div><span>Paid</span><b>${count(["paid"])}</b><small>${money(val(["paid"]))}</small></div>
+    <div data-reveal><span>Out with clients</span><b data-count="${count(["sent", "viewed"])}">0</b><small data-count="${val(["sent", "viewed"])}" data-money="1">₹0</small></div>
+    <div data-reveal><span>Opened by client</span><b data-count="${count(["viewed"])}">0</b><small>waiting on decision</small></div>
+    <div class="won" data-reveal><span>Won</span><b data-count="${count(["accepted", "paid"])}">0</b><small data-count="${val(["accepted", "paid"])}" data-money="1">₹0</small></div>
+    <div data-reveal><span>Paid</span><b data-count="${count(["paid"])}">0</b><small data-count="${val(["paid"])}" data-money="1">₹0</small></div>
   </div>
-  ${rows.length ? `<table class="list"><thead><tr><th>#</th><th>Quote</th><th>Client</th><th>Status</th><th class="r">Total</th><th>Updated</th></tr></thead><tbody>
-  ${rows.map((q) => `<tr onclick="location='/app/quotes/${q.id}'">
+  ${rows.length ? `<table class="list" data-reveal><thead><tr><th>#</th><th>Quote</th><th>Client</th><th>Status</th><th class="r">Total</th><th>Updated</th></tr></thead><tbody>
+  ${rows.map((q) => `<tr data-reveal onclick="location='/app/quotes/${q.id}'">
     <td class="muted">${esc(q.number)}</td>
     <td><b>${esc(q.title || "Untitled quote")}</b>${q.source === "claude" ? ` <span class="tag">via Claude</span>` : ""}</td>
     <td>${esc(q.client_name || "—")}</td><td>${pill(q.status)}</td>
@@ -108,7 +132,7 @@ export function editor(q, base) {
   </div>
   ${q.source === "claude" ? `<p class="banner">Claude drafted this quote. Check it, edit anything, then send the client link.</p>` : ""}
   <div class="grid">
-    <section class="card stack" id="form">
+    <section class="card stack" id="form" data-reveal>
       <label>Title<input name="title" value="${esc(q.title)}"></label>
       <div class="two">
         <label>Client name<input name="client_name" value="${esc(q.client_name)}"></label>
@@ -161,7 +185,7 @@ export function clientPage(q, msg) {
   return layout(q.title || "Quote", `
 <div class="doc-top noprint"></div>
 <main class="doc">
-  <div class="paper">
+  <div class="paper" data-reveal>
     <div class="dochead">
       <div><div class="muted small">${esc(q.from_name || "Quote")}</div><h1>${esc(q.title || "Quote")}</h1></div>
       <div class="r"><div class="muted small">Quote</div><b>${esc(q.number)}</b><div class="muted small">Valid until ${fmtDate(q.valid_until)}</div></div>
@@ -183,10 +207,10 @@ export function clientPage(q, msg) {
     ${q.terms ? `<p class="muted"><b>Terms:</b> ${esc(q.terms)}</p>` : ""}
   </div>
 
-  <div class="paper action noprint">
+  <div class="paper action noprint" data-reveal style="--d:150ms">
     ${msg ? `<p class="banner">${esc(msg)}</p>` : ""}
     ${q.status === "accepted" || q.status === "paid" ? `
-      <h2>✓ Accepted by ${esc(q.acceptance?.name)}</h2><p class="muted">${q.acceptance ? fmtTime(q.acceptance.at) : ""}</p>
+      <div class="${msg ? "just-accepted " : ""}done"><svg viewBox="0 0 52 52" class="tick"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><h2>Accepted by ${esc(q.acceptance?.name)}</h2></div><p class="muted">${q.acceptance ? fmtTime(q.acceptance.at) : ""}</p>
       ${q.status === "paid" ? `<p><b>Payment received. Thank you!</b></p>` : q.payment_details ? `<h3>How to pay</h3><p>${esc(q.payment_details).replace(/\n/g, "<br>")}</p>` : ""}`
     : q.status === "declined" ? `<h2>This quote was declined</h2>`
     : expired ? `<h2>This quote has expired</h2><p class="muted">Contact ${esc(q.from_name || "the sender")} for an updated quote.</p>`
